@@ -24,7 +24,11 @@ export type IconKey =
   | 'message-circle'
   | 'send'
   | 'tag'
-  | 'globe';
+  | 'globe'
+  | 'stethoscope'
+  | 'heart-pulse'
+  | 'baby'
+  | 'droplet';
 
 export type BookingStatus = 'confirmed' | 'pending' | 'completed' | 'cancelled' | 'noshow' | 'rejected';
 export type PaymentStatus = 'paid' | 'unpaid' | 'refunded' | 'free';
@@ -61,8 +65,13 @@ export type ServiceInput = Pick<
   'name' | 'description' | 'duration' | 'price' | 'type' | 'location' | 'color' | 'bufferBefore' | 'bufferAfter' | 'minNoticeHours' | 'requiresApproval' | 'allowReschedule'
 >;
 
+export type StaffKind = 'doctor' | 'phlebotomist' | 'lab' | 'pharmacy' | 'front-desk';
+
 export interface TeamMember {
   id: string;
+  kind: StaffKind;
+  branch: { id: string; name: string };
+  phone: string;
   name: string;
   role: string;
   email: string;
@@ -96,6 +105,9 @@ export interface Booking {
   id: string;
   service: Pick<Service, 'id' | 'name' | 'color' | 'duration' | 'location' | 'price' | 'icon'>;
   provider: Pick<TeamMember, 'id' | 'name'>;
+  branch: { id: string; name: string };
+  /** Where the appointment came from, e.g. "Booking page" or a connected system */
+  source: string;
   customer: Pick<Customer, 'id' | 'name' | 'email' | 'phone'>;
   start: string;
   end: string;

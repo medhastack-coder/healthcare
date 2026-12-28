@@ -19,7 +19,7 @@ export function NativeSelect({ className, ...props }: React.ComponentProps<'sele
       data-slot="native-select"
       className={cn(
         controlClass,
-        "h-9 cursor-pointer appearance-none bg-[length:14px] bg-[right_0.5rem_center] bg-no-repeat pl-3 pr-8 bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E\")] [&>option]:bg-popover [&>option]:text-popover-foreground",
+        'select-chevron h-9 cursor-pointer appearance-none pl-3 pr-8 [&>option]:bg-popover [&>option]:text-popover-foreground',
         className,
       )}
       {...props}

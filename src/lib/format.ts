@@ -3,7 +3,7 @@ type DateLike = Date | string | number;
 const toDate = (d: DateLike) => (d instanceof Date ? d : new Date(d));
 
 export const money = (n: number, freeLabel?: string) =>
-  n === 0 && freeLabel ? freeLabel : '$' + Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 });
+  n === 0 && freeLabel ? freeLabel : '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
 export const formatTime = (d: DateLike, opts: { hour12?: boolean; timeZone?: string } = {}) =>
   toDate(d).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', ...opts });

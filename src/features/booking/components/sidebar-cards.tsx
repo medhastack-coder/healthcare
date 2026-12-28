@@ -23,7 +23,7 @@ export function SummaryCard({ state }: { state: WizardState }) {
               ['Time', `${fmtTime(state.slot, state)} – ${fmtTime(end, state)}`],
             ] as [string, string][])
           : []),
-        ['Location', s.mode === 'online' ? 'Google Meet' : 'Studio'],
+        ['Location', s.mode === 'online' ? 'Google Meet' : 'Clinic'],
         ...(state.discount ? [['Discount', '−' + money(priceOf(state) * state.discount)] as [string, string]] : []),
       ]
     : [];
@@ -56,7 +56,7 @@ export function SummaryCard({ state }: { state: WizardState }) {
             <Separator className="my-3" />
             <div className="flex items-end justify-between">
               <span className="text-sm text-muted-foreground">{state.pay === 'deposit' && !isFree(state) ? 'Due today' : 'Total'}</span>
-              <span className="text-2xl font-bold tracking-tight">{due === 0 ? 'Free' : <AnimatedNumber value={due} prefix="$" duration={0.5} />}</span>
+              <span className="text-2xl font-bold tracking-tight">{due === 0 ? 'Free' : <AnimatedNumber value={due} prefix="₹" duration={0.5} />}</span>
             </div>
             {state.slot && <p className="mt-2 text-xs text-muted-foreground">Times shown in {state.tz.replace(/_/g, ' ')}</p>}
           </>

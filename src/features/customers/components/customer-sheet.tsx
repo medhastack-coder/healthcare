@@ -30,7 +30,7 @@ export function CustomerSheet() {
     <Sheet open={!!id} onOpenChange={(o) => !o && openCustomer(null)}>
       <SheetContent>
         <div className="p-6 pb-4">
-          <SheetTitle>Customer</SheetTitle>
+          <SheetTitle>Patient</SheetTitle>
         </div>
         <div className="flex-1 overflow-y-auto px-6 pb-6">
           {query.isPending && (
@@ -79,7 +79,7 @@ export function CustomerSheet() {
                 {[
                   [d.customer.visits, 'Visits'],
                   [money(d.customer.spent), 'Spent'],
-                  [formatDate(d.customer.since, { month: 'short', year: 'numeric' }), 'Customer since'],
+                  [formatDate(d.customer.since, { month: 'short', year: 'numeric' }), 'Patient since'],
                 ].map(([v, l]) => (
                   <div key={l} className="rounded-lg border p-3">
                     <p className="font-semibold">{v}</p>

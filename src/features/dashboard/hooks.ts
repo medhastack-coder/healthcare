@@ -1,8 +1,10 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useBranchId } from '@/stores/branch-store';
 import { dashboardApi, type RevenueRange } from './api';
 
 export function useDashboardSummary() {
-  return useQuery({ queryKey: ['dashboard', 'summary'], queryFn: dashboardApi.summary });
+  const branchId = useBranchId();
+  return useQuery({ queryKey: ['dashboard', 'summary', branchId], queryFn: () => dashboardApi.summary(branchId) });
 }
 
 export function useRevenue(range: RevenueRange) {

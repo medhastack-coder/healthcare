@@ -44,7 +44,7 @@ export function CustomersTable({ q, tag, showSpend = true }: { q?: string; tag?:
             ) : query.data.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={cols}>
-                  <EmptyState icon={SearchX}>No customers match.</EmptyState>
+                  <EmptyState icon={SearchX}>No patients match.</EmptyState>
                 </TableCell>
               </TableRow>
             ) : (

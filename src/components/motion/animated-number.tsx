@@ -21,7 +21,7 @@ export function AnimatedNumber({ value, prefix = '', suffix = '', decimals, dura
   useEffect(() => {
     const el = ref.current;
     if (!el || !inView) return;
-    const fmt = (v: number) => prefix + v.toLocaleString(undefined, { minimumFractionDigits: places, maximumFractionDigits: places }) + suffix;
+    const fmt = (v: number) => prefix + v.toLocaleString('en-IN', { minimumFractionDigits: places, maximumFractionDigits: places }) + suffix;
     if (reduce) {
       el.textContent = fmt(value);
       return;

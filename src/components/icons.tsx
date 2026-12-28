@@ -1,13 +1,16 @@
 import {
   Activity,
   Apple,
+  Baby,
   Briefcase,
   Calendar,
   CreditCard,
+  Droplet,
   Filter,
   Flower2,
   Globe,
   Hand,
+  HeartPulse,
   IndianRupee,
   Mail,
   MessageCircle,
@@ -16,6 +19,7 @@ import {
   Send,
   Sparkles,
   Star,
+  Stethoscope,
   Sun,
   Tag,
   Target,
@@ -53,6 +57,10 @@ export const ICONS: Record<IconKey, LucideIcon> = {
   send: Send,
   tag: Tag,
   globe: Globe,
+  stethoscope: Stethoscope,
+  'heart-pulse': HeartPulse,
+  baby: Baby,
+  droplet: Droplet,
 };
 
 export function AppIcon({ name, ...props }: { name: IconKey } & LucideProps) {

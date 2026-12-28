@@ -1,6 +1,6 @@
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { motion } from 'motion/react';
-import { Building2, CalendarCheck, DollarSign, TrendingDown, Users } from 'lucide-react';
+import { Building2, CalendarCheck, IndianRupee, TrendingDown, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeaderRow } from '@/components/ui/card';
@@ -32,7 +32,7 @@ export default function AdminOverviewPage() {
               <StatCard label="Workspaces" icon={Building2} value={d.stats.workspaces} />
               <StatCard label="Users" icon={Users} value={d.stats.users} />
               <StatCard label="Bookings" icon={CalendarCheck} value={d.stats.bookings} />
-              <StatCard label="MRR" icon={DollarSign} value={d.stats.mrr} prefix="$" />
+              <StatCard label="MRR" icon={IndianRupee} value={d.stats.mrr} prefix="₹" />
               <StatCard label="Churn" icon={TrendingDown} value={d.stats.churn} suffix="%" decimals={1} hint="Monthly, logo churn" />
             </StaggerItem>
             <StaggerItem className="grid gap-6 xl:grid-cols-[1fr_340px]">
@@ -49,7 +49,7 @@ export default function AdminOverviewPage() {
                       </defs>
                       <CartesianGrid {...gridProps} />
                       <XAxis dataKey="month" {...axisProps} />
-                      <YAxis {...axisProps} width={48} tickFormatter={(v: number) => `$${v / 1000}k`} />
+                      <YAxis {...axisProps} width={48} tickFormatter={(v: number) => `₹${v / 1000}k`} />
                       <Tooltip content={<ChartTooltip format={(v, k) => (k === 'mrr' ? money(v) : v.toLocaleString())} />} />
                       <Area dataKey="mrr" name="MRR" stroke="var(--chart-1)" strokeWidth={2} fill="url(#mrr-fill)" type="monotone" animationDuration={900} />
                     </AreaChart>

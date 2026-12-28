@@ -11,26 +11,26 @@ const at = (n: number, h: number, m = 0) => {
 
 type Status = 'confirmed' | 'pending' | 'completed' | 'cancelled';
 const appointments: { id: string; service: string; provider: string; start: string; duration: number; price: number; usesPackage: boolean; status: Status; location: string; icon: IconKey; online: boolean }[] = [
-  { id: 'AUR-7KQ2', service: 'Deep Tissue Massage', provider: 'Maya Chen', start: at(2, 10, 30), duration: 60, price: 95, usesPackage: false, status: 'confirmed', location: 'Studio · 221 Harbor St', icon: 'hand', online: false },
-  { id: 'AUR-9PL1', service: 'Sunrise Yoga Flow', provider: 'Ana Souza', start: at(5, 7), duration: 60, price: 0, usesPackage: true, status: 'confirmed', location: 'Studio A', icon: 'sun', online: false },
-  { id: 'AUR-3MX8', service: 'Physiotherapy Assessment', provider: 'Liam Carter', start: at(9, 15), duration: 45, price: 120, usesPackage: false, status: 'pending', location: 'Studio · Room 2', icon: 'activity', online: false },
-  { id: 'AUR-1AB4', service: 'Signature Facial', provider: 'Noah Kim', start: at(-6, 11), duration: 50, price: 85, usesPackage: false, status: 'completed', location: 'Studio', icon: 'sparkles', online: false },
-  { id: 'AUR-5TT0', service: 'Sunrise Yoga Flow', provider: 'Ana Souza', start: at(-12, 7), duration: 60, price: 0, usesPackage: true, status: 'completed', location: 'Studio A', icon: 'sun', online: false },
-  { id: 'AUR-8HG3', service: 'Virtual Wellness Consult', provider: 'Maya Chen', start: at(-20, 16), duration: 20, price: 0, usesPackage: false, status: 'completed', location: 'Google Meet', icon: 'video', online: true },
-  { id: 'AUR-2CC9', service: 'Deep Tissue Massage', provider: 'Maya Chen', start: at(-27, 18), duration: 60, price: 95, usesPackage: false, status: 'cancelled', location: 'Studio', icon: 'hand', online: false },
+  { id: 'SAM-7KQ2', service: 'General Consultation', provider: 'Meera Nair', start: at(2, 10, 30), duration: 30, price: 500, usesPackage: false, status: 'confirmed', location: 'Banjara Hills', icon: 'stethoscope', online: false },
+  { id: 'SAM-9PL1', service: 'Diabetes Care Group', provider: 'Imran Sheikh', start: at(5, 9), duration: 60, price: 0, usesPackage: true, status: 'confirmed', location: 'Gachibowli · Seminar room', icon: 'droplet', online: false },
+  { id: 'SAM-3MX8', service: 'Cardiology Consultation', provider: 'Arjun Rao', start: at(9, 15), duration: 45, price: 900, usesPackage: false, status: 'pending', location: 'Banjara Hills · Room 2', icon: 'heart-pulse', online: false },
+  { id: 'SAM-1AB4', service: 'Skin Consultation', provider: 'Kavya Reddy', start: at(-6, 11), duration: 30, price: 700, usesPackage: false, status: 'completed', location: 'Kukatpally', icon: 'sparkles', online: false },
+  { id: 'SAM-5TT0', service: 'Diabetes Care Group', provider: 'Imran Sheikh', start: at(-12, 9), duration: 60, price: 0, usesPackage: true, status: 'completed', location: 'Gachibowli · Seminar room', icon: 'droplet', online: false },
+  { id: 'SAM-8HG3', service: 'Video Consultation', provider: 'Meera Nair', start: at(-20, 16), duration: 30, price: 399, usesPackage: false, status: 'completed', location: 'Google Meet', icon: 'video', online: true },
+  { id: 'SAM-2CC9', service: 'General Consultation', provider: 'Meera Nair', start: at(-27, 18), duration: 30, price: 500, usesPackage: false, status: 'cancelled', location: 'Kukatpally', icon: 'stethoscope', online: false },
 ];
 
-const profile = {
-  name: 'Jordan Lee',
-  email: 'jordan.lee@mail.com',
-  phone: '+1 415 555 0134',
+export const profile = {
+  name: 'Rohan Mehta',
+  email: 'rohan.mehta@mail.com',
+  phone: '+91 00000 10037',
   timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   reminders: { email: true, sms: true, whatsapp: false, marketing: false },
 };
 
 let subscriptionActive = true;
 
-const requireCustomer = (req: MockRequest) => {
+export const requireCustomer = (req: MockRequest) => {
   if (roleFromToken(req.token) !== 'customer') throw new HttpError(401, 'Please sign in to the customer portal.');
 };
 
@@ -92,8 +92,8 @@ route('POST', '/portal/appointments/:id/reschedule', (req) => {
 route('GET', '/portal/summary', (req) => {
   requireCustomer(req);
   return {
-    pack: { name: '10-Class Yoga Pack', left: 6, total: 10, bought: 'Sep 14, 2026', expires: 'Mar 14, 2027' },
-    membership: { name: 'Monthly Massage Club', perks: 'One massage a month and 10% off add-ons', price: 85, renews: 'Nov 28', credits: 1, active: subscriptionActive },
+    pack: { name: 'Family Doctor Pack', left: 6, total: 10, bought: 'Sep 14, 2026', expires: 'Mar 14, 2027' },
+    membership: { name: 'Family Health Plan', perks: 'One free consultation a month and 10% off lab tests', price: 499, renews: 'Nov 28', credits: 1, active: subscriptionActive },
     visitsThisYear: 14,
     visitsToReward: 2,
   };
@@ -108,11 +108,11 @@ route('POST', '/portal/subscription/cancel', (req) => {
 route('GET', '/portal/invoices', (req) => {
   requireCustomer(req);
   return [
-    { id: 'INV-2041', description: 'Monthly Massage Club', date: 'Oct 28, 2026', amount: 85, status: 'paid' },
-    { id: 'INV-2017', description: 'Signature Facial', date: 'Oct 25, 2026', amount: 85, status: 'paid' },
-    { id: 'INV-1988', description: '10-Class Yoga Pack', date: 'Sep 14, 2026', amount: 180, status: 'paid' },
-    { id: 'INV-1960', description: 'Deep Tissue Massage', date: 'Oct 4, 2026', amount: 95, status: 'refunded' },
-    { id: 'INV-1932', description: 'Monthly Massage Club', date: 'Sep 28, 2026', amount: 85, status: 'paid' },
+    { id: 'INV-2041', description: 'Family Health Plan', date: 'Oct 28, 2026', amount: 499, status: 'paid' },
+    { id: 'INV-2017', description: 'Skin Consultation', date: 'Oct 25, 2026', amount: 499, status: 'paid' },
+    { id: 'INV-1988', description: 'Family Doctor Pack', date: 'Sep 14, 2026', amount: 3999, status: 'paid' },
+    { id: 'INV-1960', description: 'General Consultation', date: 'Oct 4, 2026', amount: 500, status: 'refunded' },
+    { id: 'INV-1932', description: 'Family Health Plan', date: 'Sep 28, 2026', amount: 499, status: 'paid' },
   ];
 });
 
@@ -120,11 +120,11 @@ route('GET', '/portal/files', (req) => {
   requireCustomer(req);
   return {
     files: [
-      { id: 'f1', name: 'Home exercise plan.pdf', sharedBy: 'Liam Carter', size: '1.2 MB' },
+      { id: 'f1', name: 'Prescription.pdf', sharedBy: 'Meera Nair', size: '1.2 MB' },
       { id: 'f2', name: 'Intake form (signed).pdf', sharedBy: 'You', size: '240 KB' },
-      { id: 'f3', name: 'Skincare routine.pdf', sharedBy: 'Noah Kim', size: '680 KB' },
+      { id: 'f3', name: 'Skin care plan.pdf', sharedBy: 'Kavya Reddy', size: '680 KB' },
     ],
-    note: { from: 'Maya', text: "Drink plenty of water before Thursday's session, and do the shoulder stretches twice a day." },
+    note: { from: 'Dr. Meera Nair', text: 'Please bring your last blood test report to the next visit, and keep a note of your morning blood pressure.' },
   };
 });
 

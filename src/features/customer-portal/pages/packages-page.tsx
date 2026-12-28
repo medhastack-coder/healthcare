@@ -61,7 +61,7 @@ export default function PortalPackagesPage() {
                 <CardContent className="flex flex-col items-center gap-5">
                   <Ring value={pack.left} total={pack.total} />
                   <Button asChild className="w-full">
-                    <Link to="/book/aura-wellness?service=s4">Book with a credit</Link>
+                    <Link to="/book/samaya-clinic?service=s4">Book with a credit</Link>
                   </Button>
                 </CardContent>
               </Card>

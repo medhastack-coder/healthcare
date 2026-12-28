@@ -29,8 +29,8 @@ const schema = z.object({
 });
 type Values = z.infer<typeof schema>;
 
-const EMPTY: Values = { name: '', description: '', duration: 60, price: 80, type: 'one', location: 'In-person · Studio', color: SERVICE_COLORS[0], bufferBefore: 0, bufferAfter: 10, minNoticeHours: 2, requiresApproval: false, allowReschedule: true };
-const LOCATIONS = ['In-person · Studio', 'Studio A', 'Google Meet', 'Zoom', 'Phone call', 'Customer chooses'];
+const EMPTY: Values = { name: '', description: '', duration: 60, price: 500, type: 'one', location: 'In-person · Clinic', color: SERVICE_COLORS[0], bufferBefore: 0, bufferAfter: 10, minNoticeHours: 2, requiresApproval: false, allowReschedule: true };
+const LOCATIONS = ['In-person · Clinic', 'Consulting room 1', 'Google Meet', 'Zoom', 'Phone call', 'Customer chooses'];
 
 export function ServiceDialog() {
   const editing = useUiStore((s) => s.serviceEditor);
@@ -57,7 +57,7 @@ export function ServiceDialog() {
         </DialogHeader>
         <form onSubmit={submit} noValidate className="mt-5 grid gap-4 sm:grid-cols-2">
           <Field label="Name" htmlFor="sv-name" error={e.name?.message} className="sm:col-span-2">
-            <Input id="sv-name" placeholder="e.g. Hot Stone Massage" aria-invalid={!!e.name} {...register('name')} />
+            <Input id="sv-name" placeholder="e.g. ENT Consultation" aria-invalid={!!e.name} {...register('name')} />
           </Field>
           <Field label="Description" htmlFor="sv-desc" className="sm:col-span-2">
             <Textarea id="sv-desc" rows={2} placeholder="What customers can expect" {...register('description')} />

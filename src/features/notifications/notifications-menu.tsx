@@ -34,13 +34,13 @@ export function NotificationsMenu() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 exit={{ scale: 0 }}
-                className="absolute right-1.5 top-1.5 size-2 rounded-full bg-destructive ring-2 ring-background"
+                className="absolute right-1.5 top-1.5 size-2 rounded-full bg-destructive ring-2 ring-sidebar"
               />
             )}
           </AnimatePresence>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-80 p-0">
+      <PopoverContent align="start" className="w-80 p-0">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <p className="text-sm font-semibold">Notifications</p>
           <button className="text-xs text-muted-foreground hover:text-foreground disabled:opacity-50" disabled={!items.length || markRead.isPending} onClick={() => markRead.mutate()}>

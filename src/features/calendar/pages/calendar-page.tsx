@@ -9,12 +9,11 @@ export default function CalendarPage() {
   return (
     <>
       <PageHeader
-        title="Calendar"
-        description="Every booking across your team. Click one to open it."
+        title="Appointments"
         actions={
           <Button onClick={() => setNewBookingOpen(true)}>
             <Plus />
-            New booking
+            New appointment
           </Button>
         }
       />

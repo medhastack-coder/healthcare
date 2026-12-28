@@ -52,7 +52,7 @@ function Preview({ s }: { s: PageSettings }) {
             <motion.p key={s.headline} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 text-base font-semibold">
               {s.headline || 'Your headline'}
             </motion.p>
-            <p className="text-xs text-muted-foreground">Aura Wellness Studio · San Francisco</p>
+            <p className="text-xs text-muted-foreground">Samaya Clinic & Labs · Hyderabad</p>
             {s.showReviews && (
               <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                 <Star className="size-3 fill-warning text-warning" />
@@ -61,7 +61,7 @@ function Preview({ s }: { s: PageSettings }) {
             )}
           </div>
           <div className="space-y-2">
-            {['Deep Tissue Massage', 'Physiotherapy', 'Sunrise Yoga'].map((n) => (
+            {['General consultation', 'Cardiology', 'Video consultation'].map((n) => (
               <div key={n} className="flex items-center justify-between rounded-md border p-2 text-xs">
                 {n}
                 <motion.span className="rounded px-2 py-0.5 text-[10px] font-medium text-white" animate={{ backgroundColor: s.accent }}>
@@ -166,7 +166,7 @@ function Designer({ initial }: { initial: PageSettings }) {
 function Links() {
   const query = useBookingLinks();
   const create = useCreateBookingLink();
-  const embed = '<script src="https://embed.slotra.app/v1.js" data-page="aura-wellness" async></script>';
+  const embed = '<script src="https://embed.slotra.app/v1.js" data-page="samaya-clinic" async></script>';
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-2">
       <Card>
@@ -208,7 +208,7 @@ function Links() {
           description="Paste this before </body>. Works with WordPress, Webflow and Wix."
           action={
             <Button variant="ghost" size="sm" asChild>
-              <Link to="/book/aura-wellness" target="_blank">
+              <Link to="/book/samaya-clinic" target="_blank">
                 <ExternalLink />
                 Open page
               </Link>

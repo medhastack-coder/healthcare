@@ -7,13 +7,14 @@ export function Toaster(props: ToasterProps) {
   return (
     <Sonner
       theme={isDarkTheme(theme) ? 'dark' : 'light'}
-      position="bottom-right"
+      position="top-center"
       richColors={false}
+      toastOptions={{ classNames: { toast: '!font-sans', success: '[&_[data-icon]]:text-emerald-400', error: '[&_[data-icon]]:text-rose-400' } }}
       style={
         {
-          '--normal-bg': 'var(--popover)',
-          '--normal-text': 'var(--popover-foreground)',
-          '--normal-border': 'var(--border)',
+          '--normal-bg': 'var(--toast)',
+          '--normal-text': 'var(--toast-foreground)',
+          '--normal-border': 'var(--toast)',
         } as CSSProperties
       }
       {...props}

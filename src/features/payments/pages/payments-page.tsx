@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router';
-import { AlertTriangle, DollarSign, Repeat, RotateCcw, Undo2, Users } from 'lucide-react';
+import { AlertTriangle, IndianRupee, Repeat, RotateCcw, Undo2, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeaderRow } from '@/components/ui/card';
 import { Tabs } from '@/components/ui/tabs';
@@ -110,13 +110,13 @@ export default function PaymentsPage() {
           {(s) => (
             <StaggerGroup className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <StaggerItem>
-                <StatCard label="Gross volume" icon={DollarSign} value={s.grossVolume} prefix="$" hint="Last 30 days" />
+                <StatCard label="Gross volume" icon={IndianRupee} value={s.grossVolume} prefix="₹" hint="Last 30 days" />
               </StaggerItem>
               <StaggerItem>
-                <StatCard label="Monthly recurring" icon={Repeat} value={s.mrr} prefix="$" hint={`${s.subscribers} subscribers`} />
+                <StatCard label="Monthly recurring" icon={Repeat} value={s.mrr} prefix="₹" hint={`${s.subscribers} subscribers`} />
               </StaggerItem>
               <StaggerItem>
-                <StatCard label="Refunded" icon={RotateCcw} value={s.refunded} prefix="$" />
+                <StatCard label="Refunded" icon={RotateCcw} value={s.refunded} prefix="₹" />
               </StaggerItem>
               <StaggerItem>
                 <StatCard label="Failed payments" icon={AlertTriangle} value={s.failed} hint="Recovery workflow is retrying" />

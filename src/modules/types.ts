@@ -8,7 +8,7 @@ export interface ModuleDefinition {
   /** Unique id; also the URL segment under the portal's base path */
   id: string;
   portal: Portal;
-  /** Sidebar section heading */
+  /** Sidebar section heading; empty for items that sit above every section */
   group: string;
   label: string;
   icon: LucideIcon;
@@ -17,6 +17,6 @@ export interface ModuleDefinition {
   /** Set false to ship a module dark without removing it */
   visible?: boolean;
   /** Optional live count next to the nav item */
-  badge?: 'pendingBookings';
+  badge?: 'pendingBookings' | 'openLabOrders' | 'openPharmacyOrders';
   component: LazyExoticComponent<ComponentType>;
 }

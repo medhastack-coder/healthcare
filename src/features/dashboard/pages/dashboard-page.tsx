@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { motion } from 'motion/react';
-import { ArrowRight, CalendarCheck, CalendarX, DollarSign, Plus, UserPlus } from 'lucide-react';
+import { ArrowRight, CalendarCheck, CalendarX, IndianRupee, Plus, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeaderRow } from '@/components/ui/card';
 import { Progress } from '@/components/ui/misc';
@@ -40,7 +40,7 @@ export default function DashboardPage() {
         actions={
           <Button onClick={() => setNewBookingOpen(true)}>
             <Plus />
-            New booking
+            New appointment
           </Button>
         }
       />
@@ -48,15 +48,15 @@ export default function DashboardPage() {
         {(d) => (
           <StaggerGroup className="space-y-6">
             <StaggerItem className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <StatCard label="Total bookings" icon={CalendarCheck} value={d.totalBookings} hint={`${d.pending} waiting for approval`} />
-              <StatCard label="Revenue" icon={DollarSign} value={d.revenue} prefix="$" hint="Paid bookings this period" />
-              <StatCard label="New customers" icon={UserPlus} value={d.newCustomers} hint="This month" />
-              <StatCard label="No-show rate" icon={CalendarX} value={d.noShowRate} suffix="%" decimals={1} hint="Down 0.8 pts from last month" />
+              <StatCard label="Appointments" icon={CalendarCheck} value={d.totalBookings} hint={`${d.pending} waiting for approval`} />
+              <StatCard label="Revenue" icon={IndianRupee} value={d.revenue} prefix="₹" hint="Paid appointments" />
+              <StatCard label="New patients" icon={UserPlus} value={d.newCustomers} hint="This month" />
+              <StatCard label="No-show rate" icon={CalendarX} value={d.noShowRate} suffix="%" decimals={1} hint="Of appointments already due" />
             </StaggerItem>
             <StaggerItem className="grid gap-6 xl:grid-cols-[1fr_340px]">
               <RevenueChart />
               <Card>
-                <CardHeaderRow title="Bookings by status" />
+                <CardHeaderRow title="Appointments by status" />
                 <CardContent>
                   <StatusDonut counts={d.statusCounts} />
                 </CardContent>
@@ -129,7 +129,7 @@ export default function DashboardPage() {
                 </CardContent>
               </Card>
               <Card className="lg:col-span-2 xl:col-span-1">
-                <CardHeaderRow title="Team utilisation" description="Booked hours vs available, this week" />
+                <CardHeaderRow title="Doctors' time booked" description="Booked hours vs available, this week" />
                 <CardContent className="space-y-4">
                   {d.team.map((t) => (
                     <div key={t.id}>

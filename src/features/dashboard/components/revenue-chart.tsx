@@ -48,7 +48,7 @@ export function RevenueChart() {
             <ComposedChart data={query.data} margin={{ left: -8, right: 4, top: 4 }} style={{ opacity: query.isPlaceholderData ? 0.5 : 1, transition: 'opacity .2s' }}>
               <CartesianGrid {...gridProps} />
               <XAxis dataKey="label" {...axisProps} />
-              <YAxis yAxisId="r" {...axisProps} tickFormatter={(v: number) => `$${v / 1000}k`} width={48} />
+              <YAxis yAxisId="r" {...axisProps} tickFormatter={(v: number) => `₹${v / 1000}k`} width={48} />
               <YAxis yAxisId="b" orientation="right" {...axisProps} width={32} />
               <Tooltip cursor={{ fill: 'var(--muted)', opacity: 0.5 }} content={<ChartTooltip format={(v, k) => (k === 'revenue' ? money(v) : String(v))} />} />
               <Bar yAxisId="r" dataKey="revenue" name="Revenue" fill="var(--chart-1)" radius={[4, 4, 0, 0]} maxBarSize={32} animationDuration={700} />

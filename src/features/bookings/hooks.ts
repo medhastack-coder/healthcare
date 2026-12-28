@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { Booking, BookingStatus } from '@/types/domain';
+import { useBranchId } from '@/stores/branch-store';
 import { bookingsApi, type BookingListParams } from './api';
 
 export const bookingKeys = {
@@ -24,7 +25,7 @@ export function useBooking(id: string | null) {
 
 /** Number of bookings waiting for approval (sidebar badge) */
 export function usePendingCount(enabled = true) {
-  const q = useBookings({ tab: 'pending', perPage: 1 }, enabled);
+  const q = useBookings({ tab: 'pending', perPage: 1, branchId: useBranchId() }, enabled);
   return q.data?.counts.pending ?? 0;
 }
 
@@ -39,7 +40,7 @@ const STATUS_MESSAGE: Partial<Record<BookingStatus, (b: Booking) => string>> = {
 /** Invalidate everything a booking change can affect */
 function useInvalidateBookings() {
   const qc = useQueryClient();
-  return () => Promise.all(['bookings', 'dashboard', 'customers', 'analytics'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
+  return () => Promise.all(['bookings', 'dashboard', 'customers', 'analytics', 'branches'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
 }
 
 export function useSetBookingStatus() {
@@ -70,7 +71,7 @@ export function useCreateBooking() {
   return useMutation({
     mutationFn: bookingsApi.create,
     onSuccess: (b) => {
-      toast.success(`Booking created for ${b.customer.name}`);
+      toast.success(`Appointment has been created for ${b.customer.name}`);
       return invalidate();
     },
   });

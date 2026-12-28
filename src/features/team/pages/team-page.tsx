@@ -18,6 +18,11 @@ import { SelectableCard } from '@/components/selectable-card';
 import { UserAvatar } from '@/components/user-avatar';
 import { StaggerGroup, StaggerItem } from '@/components/motion/reveal';
 import { useServices } from '@/features/services/hooks';
+import { useUrlParams } from '@/hooks/use-url-params';
+import { Tabs } from '@/components/ui/tabs';
+import { useBranchId } from '@/stores/branch-store';
+import type { StaffKind } from '@/types/domain';
+import { STAFF_KINDS } from '../staff-kinds';
 import { useAssignmentMode, useInvite, useSetAccepting, useSetAssignmentMode, useTeam } from '../hooks';
 import type { AssignmentMode } from '../api';
 
@@ -100,13 +105,17 @@ export default function TeamPage() {
   const services = useServices();
   const setAccepting = useSetAccepting();
   const [inviting, setInviting] = useState(false);
+  const branchId = useBranchId();
+  const [params, set] = useUrlParams();
+  const kind = (params.get('kind') as StaffKind | null) ?? 'all';
+  const atBranch = query.data?.filter((t) => !branchId || t.branch.id === branchId) ?? [];
   const serviceName = (id: string) => services.data?.find((s) => s.id === id)?.name ?? id;
 
   return (
     <>
       <PageHeader
-        title="Team"
-        description="Providers, their services and who's taking bookings."
+        title="Staff"
+        description="Everyone who works at your branches."
         actions={
           <Button onClick={() => setInviting(true)}>
             <UserPlus />
@@ -115,10 +124,18 @@ export default function TeamPage() {
         }
       />
       <div className="space-y-6">
+        <div className="max-w-full overflow-x-auto">
+          <Tabs
+            aria-label="Job"
+            value={kind}
+            onValueChange={(v) => set({ kind: v === 'all' ? null : v })}
+            items={[{ value: 'all', label: 'Everyone', count: atBranch.length }, ...(Object.keys(STAFF_KINDS) as StaffKind[]).map((k) => ({ value: k, label: STAFF_KINDS[k].plural, count: atBranch.filter((t) => t.kind === k).length }))]}
+          />
+        </div>
         <QueryState query={query}>
-          {(team) => (
+          {() => (
             <StaggerGroup className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {team.map((t) => (
+              {atBranch.filter((t) => kind === 'all' || t.kind === kind).map((t) => (
                 <StaggerItem key={t.id}>
                   <motion.div whileHover={{ y: -3 }} transition={{ type: 'spring', stiffness: 400, damping: 30 }} className="h-full">
                     <Card className="h-full">
@@ -129,6 +146,7 @@ export default function TeamPage() {
                         </div>
                         <p className="mt-3 font-semibold">{t.name}</p>
                         <p className="text-sm text-muted-foreground">{t.role}</p>
+                        <p className="text-sm text-muted-foreground">{t.branch.name}</p>
                         <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                           <Star className="size-3.5 fill-warning text-warning" />
                           {t.rating.toFixed(1)}
@@ -142,14 +160,16 @@ export default function TeamPage() {
                         </div>
                         <div className="mt-auto pt-5">
                           <div className="mb-1.5 flex justify-between text-xs text-muted-foreground">
-                            <span>Utilisation</span>
+                            <span>Time booked</span>
                             <span className="tabular-nums">{t.utilization}%</span>
                           </div>
                           <Progress value={t.utilization} />
-                          <label className="mt-4 flex items-center justify-between text-sm">
-                            Accepting bookings
-                            <Switch checked={t.accepting} onCheckedChange={(accepting) => setAccepting.mutate({ id: t.id, accepting })} />
-                          </label>
+                          {t.kind === 'doctor' && (
+                            <label className="mt-4 flex items-center justify-between text-sm">
+                              Taking appointments
+                              <Switch checked={t.accepting} onCheckedChange={(accepting) => setAccepting.mutate({ id: t.id, accepting })} />
+                            </label>
+                          )}
                         </div>
                       </CardContent>
                     </Card>

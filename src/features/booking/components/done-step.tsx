@@ -37,7 +37,7 @@ export function DoneStep({ state }: { state: WizardState }) {
   if (!service || !slot || !confirmation) return null;
   const start = new Date(slot);
   const end = endOf(state)!;
-  const location = service.mode === 'online' ? 'Google Meet' : 'Aura Wellness Studio, 221 Harbor St';
+  const location = service.mode === 'online' ? 'Google Meet' : 'Samaya Clinic, Road No. 12, Banjara Hills';
   const rows = [
     { icon: <AppIcon name={service.icon} className="size-4 text-muted-foreground" />, text: <span className="font-medium">{service.name}</span> },
     { icon: <User className="size-4 text-muted-foreground" />, text: confirmation.autoAssigned ? `${confirmation.providerName} (assigned automatically)` : confirmation.providerName },

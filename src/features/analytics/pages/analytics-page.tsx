@@ -133,7 +133,7 @@ export default function AnalyticsPage() {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={d.revenueByService} layout="vertical" margin={{ left: 8, right: 16 }}>
                       <CartesianGrid {...gridProps} vertical horizontal={false} />
-                      <XAxis type="number" {...axisProps} tickFormatter={(v: number) => `$${Math.round(v / 1000)}k`} />
+                      <XAxis type="number" {...axisProps} tickFormatter={(v: number) => `₹${Math.round(v / 1000)}k`} />
                       <YAxis type="category" dataKey="name" {...axisProps} width={110} />
                       <Tooltip cursor={{ fill: 'var(--muted)', opacity: 0.5 }} content={<ChartTooltip format={(v) => money(v)} />} />
                       <Bar dataKey="revenue" name="Revenue" fill="var(--chart-1)" radius={[0, 4, 4, 0]} maxBarSize={22} animationDuration={800} />

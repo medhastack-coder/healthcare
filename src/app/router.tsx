@@ -22,6 +22,10 @@ const BookingPage = lazy(() => import('@/features/booking/pages/booking-page'));
 const PortalLayout = lazy(() => import('@/features/customer-portal/components/portal-layout'));
 const PortalHome = lazy(() => import('@/features/customer-portal/pages/home-page'));
 const PortalAppointments = lazy(() => import('@/features/customer-portal/pages/appointments-page'));
+const PortalTests = lazy(() => import('@/features/customer-portal/pages/tests-page'));
+const PortalMedicines = lazy(() => import('@/features/customer-portal/pages/medicines-page'));
+const PortalCart = lazy(() => import('@/features/customer-portal/pages/cart-page'));
+const PortalOrders = lazy(() => import('@/features/customer-portal/pages/orders-page'));
 const PortalPackages = lazy(() => import('@/features/customer-portal/pages/packages-page'));
 const PortalPayments = lazy(() => import('@/features/customer-portal/pages/payments-page'));
 const PortalFiles = lazy(() => import('@/features/customer-portal/pages/files-page'));
@@ -75,7 +79,7 @@ export const router = createBrowserRouter([
       { path: '/verify-email', element: <VerifyEmailPage /> },
     ],
   },
-  { path: '/book', element: <Navigate to="/book/aura-wellness" replace /> },
+  { path: '/book', element: <Navigate to="/book/samaya-clinic" replace /> },
   { path: '/book/:slug', element: page(BookingPage) },
   {
     path: '/portal',
@@ -83,6 +87,10 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <PortalHome /> },
       { path: 'appointments', element: <PortalAppointments /> },
+      { path: 'tests', element: <PortalTests /> },
+      { path: 'medicines', element: <PortalMedicines /> },
+      { path: 'cart', element: <PortalCart /> },
+      { path: 'orders', element: <PortalOrders /> },
       { path: 'packages', element: <PortalPackages /> },
       { path: 'payments', element: <PortalPayments /> },
       { path: 'files', element: <PortalFiles /> },

@@ -35,14 +35,14 @@ export default function CustomersPage() {
 
   const exportCsv = async () => {
     const list = await customersApi.list({ q: debouncedQ || undefined, tag: tag || undefined });
-    const n = downloadCsv('customers.csv', [['Name', 'Email', 'Phone', 'Visits', 'Spent', 'Source', 'Tags', 'Since'], ...list.map((c) => [c.name, c.email, c.phone, c.visits, c.spent, c.source, c.tags.join('; '), c.since])]);
-    toast.success(`Exported ${n} customers`);
+    const n = downloadCsv('patients.csv', [['Name', 'Email', 'Phone', 'Visits', 'Spent', 'Source', 'Tags', 'Since'], ...list.map((c) => [c.name, c.email, c.phone, c.visits, c.spent, c.source, c.tags.join('; '), c.since])]);
+    toast.success(`Exported ${n} patients`);
   };
 
   return (
     <>
       <PageHeader
-        title="Customers"
+        title="Patients"
         description="Everyone who has booked with you."
         actions={
           canExport && (
@@ -56,7 +56,7 @@ export default function CustomersPage() {
       {stats.data && (
         <StaggerGroup className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StaggerItem>
-            <StatCard label="Total customers" icon={Users} value={stats.data.total} />
+            <StatCard label="Total patients" icon={Users} value={stats.data.total} />
           </StaggerItem>
           <StaggerItem>
             <StatCard label="New this month" icon={UserPlus} value={stats.data.newThisMonth} />
@@ -65,7 +65,7 @@ export default function CustomersPage() {
             <StatCard label="Returning" icon={Repeat} value={stats.data.returningRate} suffix="%" />
           </StaggerItem>
           <StaggerItem>
-            <StatCard label="Avg. lifetime value" icon={Wallet} value={stats.data.lifetimeValue} prefix="$" />
+            <StatCard label="Avg. lifetime value" icon={Wallet} value={stats.data.lifetimeValue} prefix="₹" />
           </StaggerItem>
         </StaggerGroup>
       )}
@@ -78,7 +78,7 @@ export default function CustomersPage() {
             setQ(e.target.value);
             setParam('q', e.target.value);
           }}
-          aria-label="Search customers"
+          aria-label="Search patients"
         />
         <NativeSelect value={tag} onChange={(e) => setParam('tag', e.target.value)} className="w-40" aria-label="Filter by tag">
           <option value="">All tags</option>

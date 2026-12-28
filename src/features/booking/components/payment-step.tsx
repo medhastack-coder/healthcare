@@ -71,7 +71,7 @@ export function PaymentStep({ slug, state, onChange, onExpire }: Props) {
         {(
           [
             ['full', 'Pay in full', 'Pay the whole amount now', total],
-            ['deposit', '30% deposit', 'Pay the rest at the studio', Math.round(total * 0.3)],
+            ['deposit', '30% deposit', 'Pay the rest at the clinic', Math.round(total * 0.3)],
           ] as const
         ).map(([id, title, sub, amount]) => (
           <SelectableCard key={id} selected={state.pay === id} onClick={() => onChange({ pay: id })} className="p-4">

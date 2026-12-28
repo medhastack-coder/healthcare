@@ -16,8 +16,9 @@ import { AuthHeading } from '../components/auth-heading';
 import { PasswordInput } from '../components/password-input';
 
 const DEMO = [
-  ['Owner', 'alex@aurawellness.com'],
-  ['Staff', 'maya@aurawellness.com'],
+  ['Clinic admin', 'priya@samayaclinic.example'],
+  ['Doctor', 'meera@samayaclinic.example'],
+  ['Phlebotomist', 'ravi@samayaclinic.example'],
   ['Super admin', 'superadmin@slotra.app'],
 ] as const;
 
@@ -87,7 +88,7 @@ export default function LoginPage() {
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-4 rounded-lg border border-dashed p-3">
         <p className="text-xs text-muted-foreground">Demo accounts (any 2FA code works)</p>
-        <div className="mt-2 grid grid-cols-3 gap-2">
+        <div className="mt-2 grid grid-cols-2 gap-2">
           {DEMO.map(([label, email]) => (
             <Button key={label} variant="secondary" size="sm" onClick={() => fillDemo(email)}>
               {label}
@@ -113,7 +114,7 @@ export default function LoginPage() {
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Booked an appointment?{' '}
         <Link to="/portal" className="underline underline-offset-4 hover:text-foreground">
-          Open the customer portal
+          Open the patient app
         </Link>
       </p>
     </section>

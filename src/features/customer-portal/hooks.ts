@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { useSessionStore } from '@/stores/session-store';
 import { portalApi, type PortalProfile } from './api';
 
@@ -10,6 +11,8 @@ export const portalKeys = {
   summary: ['portal', 'summary'] as const,
   invoices: ['portal', 'invoices'] as const,
   files: ['portal', 'files'] as const,
+  catalog: ['portal', 'catalog'] as const,
+  orders: ['portal', 'orders'] as const,
 };
 
 const useSignedIn = () => !!useSessionStore((s) => s.customerToken);
@@ -84,4 +87,35 @@ export function usePortalFiles() {
 
 export function useRequestDataDeletion() {
   return useMutation({ mutationFn: portalApi.requestDataDeletion });
+}
+
+export function usePortalCatalog() {
+  return useQuery({ queryKey: portalKeys.catalog, queryFn: portalApi.catalog, enabled: useSignedIn() });
+}
+
+/** Polls so the tracker moves while the patient watches it */
+export function usePortalOrders() {
+  return useQuery({ queryKey: portalKeys.orders, queryFn: portalApi.orders, enabled: useSignedIn(), refetchInterval: 10_000 });
+}
+
+export function useBookTests() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: portalApi.bookTests,
+    onSuccess: (o) => {
+      toast.success(o.visit === 'home' ? `Booked. ${o.branch.name} will send a phlebotomist.` : `Booked at ${o.branch.name}`);
+      return qc.invalidateQueries({ queryKey: portalKeys.orders });
+    },
+  });
+}
+
+export function useOrderMedicines() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: portalApi.orderMedicines,
+    onSuccess: () => {
+      toast.success('Medicines ordered');
+      return Promise.all([portalKeys.orders, portalKeys.catalog].map((queryKey) => qc.invalidateQueries({ queryKey })));
+    },
+  });
 }

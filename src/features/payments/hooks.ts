@@ -16,7 +16,7 @@ export function useRefund() {
   return useMutation({
     mutationFn: paymentsApi.refund,
     onSuccess: (t) => {
-      toast.success(`Refunded $${t.amount} to ${t.customer.name}`);
+      toast.success(`Refunded ₹${t.amount} to ${t.customer.name}`);
       return qc.invalidateQueries({ queryKey: ['payments'] });
     },
   });

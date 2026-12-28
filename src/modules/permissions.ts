@@ -20,9 +20,15 @@ export const P = {
   analyticsView: 'analytics.view',
   integrationsManage: 'integrations.manage',
   settingsManage: 'settings.manage',
+  branchesManage: 'branches.manage',
+  labView: 'lab.view',
+  labManage: 'lab.manage',
+  pharmacyManage: 'pharmacy.manage',
+  apiSourcesManage: 'api-sources.manage',
   // Staff portal
   scheduleOwn: 'schedule.own',
   availabilityOwn: 'availability.own',
+  collectionsOwn: 'collections.own',
   customersAssigned: 'customers.assigned',
   // Super admin portal
   platformView: 'platform.view',

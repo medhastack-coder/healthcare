@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, CalendarDays, Gift, Package } from 'lucide-react';
+import { ArrowRight, CalendarDays, FileText, FlaskConical, Gift, Package, Pill, Stethoscope } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeaderRow } from '@/components/ui/card';
 import { Progress } from '@/components/ui/misc';
@@ -75,6 +75,13 @@ function NextUp({ appt }: { appt: PortalAppointment }) {
   );
 }
 
+const SHORTCUTS = [
+  { to: '/book/samaya-clinic', label: 'See a doctor', text: 'In clinic or by video', icon: Stethoscope },
+  { to: '/portal/tests', label: 'Book a lab test', text: 'Sample taken at home', icon: FlaskConical },
+  { to: '/portal/medicines', label: 'Order medicines', text: 'Delivered to your door', icon: Pill },
+  { to: '/portal/orders', label: 'Track and reports', text: 'Orders and results', icon: FileText },
+];
+
 export default function PortalHomePage() {
   const profile = usePortalProfile();
   const appts = usePortalAppointments();
@@ -91,13 +98,22 @@ export default function PortalHomePage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Hi {profile.data?.name.split(' ')[0] ?? 'there'}</h1>
-        <p className="text-sm text-muted-foreground">Here's what's coming up.</p>
+        <p className="text-sm text-muted-foreground">What do you need today?</p>
       </div>
+      <nav aria-label="Shortcuts" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {SHORTCUTS.map((s) => (
+          <Link key={s.to} to={s.to} className="rounded-xl border bg-card p-4 outline-none transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-ring">
+            <s.icon className="size-6 text-primary" />
+            <span className="mt-3 block font-semibold">{s.label}</span>
+            <span className="block text-xs text-muted-foreground">{s.text}</span>
+          </Link>
+        ))}
+      </nav>
       {upcoming[0] && <NextUp appt={upcoming[0]} />}
       {s && (
         <div className="grid gap-4 sm:grid-cols-3">
           <StatCard label="Visits this year" icon={CalendarDays} value={s.visitsThisYear} />
-          <StatCard label="Package sessions left" icon={Package} value={s.pack.left} suffix={` / ${s.pack.total}`} hint={s.pack.name} />
+          <StatCard label="Doctor visits left" icon={Package} value={s.pack.left} suffix={` / ${s.pack.total}`} hint={s.pack.name} />
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
@@ -130,7 +146,7 @@ export default function PortalHomePage() {
             <EmptyState icon={CalendarDays}>
               Nothing booked yet.
               <Button size="sm" asChild className="mt-2">
-                <Link to="/book/aura-wellness">Book a session</Link>
+                <Link to="/book/samaya-clinic">Book an appointment</Link>
               </Button>
             </EmptyState>
           ) : (

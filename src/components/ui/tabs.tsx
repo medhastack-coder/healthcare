@@ -70,7 +70,7 @@ export function Tabs<T extends string>({ value, onValueChange, items, size = 'de
             className={cn(
               'relative inline-flex h-full flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 font-medium outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50',
               size === 'sm' ? 'px-2.5 text-xs' : 'text-sm',
-              active && 'text-foreground',
+              active && 'text-primary',
             )}
           >
             {active && (

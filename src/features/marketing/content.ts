@@ -51,14 +51,14 @@ export const INDUSTRIES: { id: string; name: string; icon: LucideIcon; title: st
 
 export const PLANS = [
   { name: 'Starter', price: 0, unit: '', desc: 'For individuals getting started.', features: ['1 booking page', 'Unlimited bookings', 'Up to 3 services', 'Email confirmations', 'Google Calendar sync'], cta: 'Get started', featured: false },
-  { name: 'Pro', price: 19, unit: '', desc: 'For businesses that take payments.', features: ['Everything in Starter', 'Unlimited services', 'Payments & invoices', 'SMS & WhatsApp reminders', 'Packages & subscriptions', 'Remove Slotra branding'], cta: 'Start 14-day trial', featured: true },
-  { name: 'Teams', price: 39, unit: ' / seat', desc: 'For teams that share scheduling.', features: ['Everything in Pro', 'Round-robin & collective', 'Roles & permissions', 'Workflows & webhooks', 'REST API access', 'Custom domain & SSO'], cta: 'Contact sales', featured: false },
+  { name: 'Pro', price: 1499, unit: '', desc: 'For businesses that take payments.', features: ['Everything in Starter', 'Unlimited services', 'Payments & invoices', 'SMS & WhatsApp reminders', 'Packages & subscriptions', 'Remove Slotra branding'], cta: 'Start 14-day trial', featured: true },
+  { name: 'Teams', price: 2999, unit: ' / seat', desc: 'For teams that share scheduling.', features: ['Everything in Pro', 'Round-robin & collective', 'Roles & permissions', 'Workflows & webhooks', 'REST API access', 'Custom domain & SSO'], cta: 'Contact sales', featured: false },
 ];
 
 export const TESTIMONIALS = [
   ['No-shows at our clinic dropped by more than half in the first month. The SMS reminders alone pay for it.', 'Priya Nair', 'Smile Dental Studio'],
   ['Round-robin spreads interviews evenly across our eight recruiters. Candidates book themselves now, with no back-and-forth emails.', 'Daniel Ortiz', 'TalentBridge Recruiting'],
-  ['Class packs and monthly memberships run themselves. Members love being able to reschedule from the portal.', 'Sofia Lindqvist', 'Flow Yoga Collective'],
+  ['Our phlebotomists see their round on the phone, and patients follow the sample until the report arrives.', 'Sample review', 'Diagnostic lab'],
 ];
 
 export const FAQS = [

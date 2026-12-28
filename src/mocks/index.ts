@@ -11,6 +11,7 @@ export async function enableMocks() {
     import('./handlers/public'),
     import('./handlers/portal'),
     import('./handlers/admin'),
+    import('./handlers/care'),
   ]);
   api.defaults.adapter = mockAdapter;
 }

@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs } from '@/components/ui/tabs';
 import { AppIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
+import { money } from '@/lib/format';
 import { spring } from '@/design-system/motion';
 import type { Service } from '@/types/domain';
 
@@ -70,7 +71,7 @@ export function ServiceStep({ services, selected, duration, onSelect }: Props) {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <p className="font-medium leading-tight">{s.name}</p>
-                      <p className="whitespace-nowrap text-sm font-semibold">{from === 0 ? 'Free' : `from $${from}`}</p>
+                      <p className="whitespace-nowrap text-sm font-semibold">{from === 0 ? 'Free' : `from ${money(from)}`}</p>
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground">{s.description}</p>
                     <div className="mt-3 flex flex-wrap items-center gap-1.5">

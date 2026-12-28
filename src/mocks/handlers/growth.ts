@@ -60,11 +60,11 @@ route('PATCH', '/workflows/:id', (req) => {
 route('GET', '/workflows/log', (req) => {
   requireRole(req, ...OWNER);
   return [
-    { id: 'e1', workflow: '24h reminder', detail: 'Email → emma.wilson@mail.com', ok: true, retry: '', time: '2m' },
-    { id: 'e2', workflow: '24h reminder', detail: 'SMS → +1 415 555 1037', ok: true, retry: '', time: '2m' },
-    { id: 'e3', workflow: 'Payment failed recovery', detail: 'Email → ravi.iyer@mail.com', ok: false, retry: 'Retry 2/3', time: '14m' },
+    { id: 'e1', workflow: '24h reminder', detail: 'Email → sneha.kulkarni@mail.com', ok: true, retry: '', time: '2m' },
+    { id: 'e2', workflow: '24h reminder', detail: 'SMS → +91 00000 10037', ok: true, retry: '', time: '2m' },
+    { id: 'e3', workflow: 'Payment failed recovery', detail: 'Email → sanjay.yadav@mail.com', ok: false, retry: 'Retry 2/3', time: '14m' },
     { id: 'e4', workflow: 'No-show follow-up', detail: 'Webhook → crm.example.com', ok: true, retry: '', time: '1h' },
-    { id: 'e5', workflow: 'Feedback request', detail: 'Email → leah.cohen@mail.com', ok: true, retry: '', time: '2h' },
+    { id: 'e5', workflow: 'Feedback request', detail: 'Email → leela.krishnan@mail.com', ok: true, retry: '', time: '2h' },
   ];
 });
 
@@ -84,11 +84,11 @@ route('GET', '/analytics/overview', (req) => {
       { label: 'Booking confirmed', value: 2412 },
     ],
     sources: [
-      { name: 'Instagram', value: 32 },
+      { name: 'Patient app', value: 32 },
       { name: 'Google', value: 26 },
       { name: 'Direct', value: 18 },
-      { name: 'Newsletter', value: 14 },
-      { name: 'WordPress embed', value: 10 },
+      { name: 'Partner APIs', value: 14 },
+      { name: 'Doctor referral', value: 10 },
     ],
     revenueByService: services.map((s) => ({ name: s.name.split(' ').slice(0, 2).join(' '), revenue: s.price * s.bookings })),
     heatmap: {
@@ -96,7 +96,7 @@ route('GET', '/analytics/overview', (req) => {
       hours,
       values: days.map((_, di) => hours.map((h) => Math.max(0.06, Math.min(1, 0.3 + Math.sin(h / 2 + di) * 0.35 + (h >= 17 ? 0.35 : 0) + (di === 5 && h < 13 ? 0.3 : 0))))),
     },
-    team: team.map((t) => {
+    team: team.filter((t) => t.services.length > 0).map((t) => {
       const mine = bookings.filter((b) => b.provider.id === t.id);
       return {
         id: t.id,
@@ -187,7 +187,7 @@ route('DELETE', '/settings/api-keys/:id', (req) => {
 route('GET', '/settings/webhooks', (req) => {
   requireRole(req, ...OWNER);
   return {
-    endpoint: 'https://crm.aurawellness.com/hooks/slotra',
+    endpoint: 'https://crm.samayaclinic.example/hooks/slotra',
     active: true,
     events: ['booking.created', 'booking.cancelled', 'booking.rescheduled', 'payment.succeeded'],
     deliveries: [

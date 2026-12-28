@@ -1,6 +1,6 @@
 # Slotra — appointment SaaS frontend
 
-React + TypeScript frontend for a multi-purpose appointment booking SaaS. It has four portals (business admin, staff, customer, super admin), plus the public booking page and the marketing site.
+React + TypeScript frontend for a multi-purpose appointment booking SaaS. The demo is set up as a clinic and diagnostic lab with four branches. It has four portals (business admin, staff, patient, super admin), plus the public booking page and the marketing site.
 
 The original static HTML prototype is kept in [`prototype/`](prototype/) for reference.
 
@@ -38,12 +38,34 @@ Any password of 8 or more characters works. On the two-factor screen, any 6-digi
 
 | Email | Lands in |
 | --- | --- |
-| `alex@aurawellness.com` | Business admin (owner) |
-| `maya@aurawellness.com` | Staff portal (Maya's own bookings and customers only) |
+| `priya@samayaclinic.example` | Clinic admin (owner) |
+| `meera@samayaclinic.example` | Staff portal, doctor (own appointments and patients only) |
+| `ravi@samayaclinic.example` | Staff portal, phlebotomist (own home visits only) |
 | `superadmin@slotra.app` | Super admin console |
 
-Customer portal: open `/portal`, enter any email, then click **Open the link (demo)**.
-Public booking page: `/book/aura-wellness`. Coupon `WELCOME10` gives 10% off.
+Patient app: open `/portal`, enter any email, then click **Open the link (demo)**.
+Public booking page: `/book/samaya-clinic`. Coupon `WELCOME10` gives 10% off.
+Home sample collection works for the pincodes listed on each branch, for example `500034`, `500072` and `500081`.
+
+Changes made in the demo are kept in `localStorage` (`slotra-demo-data`), shared between tabs, and reset each day. Delete that key to start fresh.
+
+### Clinic and lab features
+
+| Feature | Where |
+| --- | --- |
+| Appointments calendar: day, week, month, by staff | `/app/calendar` |
+| Branches, their facilities, pincodes and employees | `/app/branches`; the switcher at the top of the sidebar filters every page to one branch |
+| Lab orders from booking to report | `/app/lab-orders` |
+| Home collection: assign phlebotomists, follow their rounds | `/app/home-collection`, and `/staff` for the phlebotomist |
+| Lab test and package catalogue | `/app/lab-tests` |
+| Medicine orders, counter sale | `/app/pharmacy` |
+| Medicine stock and expiry per branch | `/app/medicines` |
+| Appointments from other systems' APIs | `/app/api-sources` |
+| Patient app: book tests, buy medicines, track, read reports | `/portal` |
+
+A home visit moves through: booked, assigned, on the way, collected, at lab, testing, report ready, sent. Walk-ins skip assigned and on the way. The steps are defined in [`src/lib/care-flow.ts`](src/lib/care-flow.ts).
+
+**Demo only:** no real API is called, no WhatsApp or email is sent, no payment is taken, and prescription files are not uploaded (only the file name is kept).
 
 ## Routes
 
@@ -52,9 +74,9 @@ Public booking page: `/book/aura-wellness`. Coupon `WELCOME10` gives 10% off.
 | `/` | Marketing site |
 | `/login`, `/register`, `/forgot-password`, `/verify-email` | Auth |
 | `/book/:slug` | Public booking wizard |
-| `/portal/*` | Customer portal (passwordless sign-in) |
-| `/app/*` | Business admin: dashboard, calendar, bookings, services, availability, team, customers, forms, booking pages, payments, automation, analytics, integrations, settings |
-| `/staff/*` | Staff: today, my calendar, my availability, my customers |
+| `/portal/*` | Patient app (passwordless sign-in): home, appointments, lab tests, medicines, cart, orders and reports |
+| `/app/*` | Business admin: dashboard, calendar, bookings, lab orders, home collection, pharmacy, branches, lab tests, medicines, appointment APIs, services, availability, team, customers, forms, booking pages, payments, automation, analytics, integrations, settings |
+| `/staff/*` | Staff: doctors get today, my calendar, my availability, my patients; phlebotomists get home visits, my availability |
 | `/admin/*` | Super admin: overview, workspaces, plans, system & audit |
 
 ## Structure
@@ -72,7 +94,7 @@ src/
   modules/         module registry, permission names, useModules / useCan
   mocks/           mock API used when VITE_USE_MOCKS=true
   services/api/    the single Axios client
-  stores/          Zustand: session tokens, theme, UI overlays
+  stores/          Zustand: session tokens, theme, selected branch, patient cart, UI overlays
   lib/             formatting, CSV, helpers
 ```
 

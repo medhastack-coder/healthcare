@@ -16,9 +16,9 @@ import { useUiStore } from '@/stores/ui-store';
 import { useCreateBooking } from '../hooks';
 
 const schema = z.object({
-  customerName: z.string().trim().min(2, 'Enter a customer name'),
+  customerName: z.string().trim().min(2, 'Enter a patient name'),
   serviceId: z.string().min(1, 'Choose a service'),
-  providerId: z.string().min(1, 'Choose a provider'),
+  providerId: z.string().min(1, 'Choose a doctor'),
   status: z.enum(['confirmed', 'pending']),
   date: z.string().min(1, 'Pick a date'),
   time: z.string().min(1, 'Pick a time'),
@@ -29,7 +29,7 @@ type Values = z.infer<typeof schema>;
 
 const defaults = (): Values => ({ customerName: '', serviceId: '', providerId: '', status: 'confirmed', date: toDateKey(new Date()), time: '10:00', note: '', notify: true });
 
-/** Manual booking on behalf of a customer. The server rejects overlapping times (409). */
+/** Manual booking for a patient. The server rejects overlapping times (409). */
 export function NewBookingDialog() {
   const open = useUiStore((s) => s.newBookingOpen);
   const setOpen = useUiStore((s) => s.setNewBookingOpen);
@@ -68,11 +68,11 @@ export function NewBookingDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>New booking</DialogTitle>
-          <DialogDescription>Create an appointment on behalf of a customer.</DialogDescription>
+          <DialogTitle>New appointment</DialogTitle>
+          <DialogDescription>Create an appointment for a patient.</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="mt-5 grid grid-cols-2 gap-4" noValidate>
-          <Field label="Customer" htmlFor="nb-customer" error={e.customerName?.message} className="col-span-2">
+          <Field label="Patient" htmlFor="nb-customer" error={e.customerName?.message} className="col-span-2">
             <Input id="nb-customer" list="nb-customers" placeholder="Search or type a new name" aria-invalid={!!e.customerName} {...register('customerName')} />
             <datalist id="nb-customers">
               {customers.data?.map((c) => <option key={c.id} value={c.name} />)}
@@ -87,11 +87,11 @@ export function NewBookingDialog() {
               ))}
             </NativeSelect>
           </Field>
-          <Field label="Provider" htmlFor="nb-provider" error={e.providerId?.message}>
+          <Field label="Doctor" htmlFor="nb-provider" error={e.providerId?.message}>
             <NativeSelect id="nb-provider" {...register('providerId')}>
               {eligible.map((t) => (
                 <option key={t.id} value={t.id}>
-                  {t.name}
+                  {t.name}, {t.branch.name}
                 </option>
               ))}
             </NativeSelect>
@@ -113,7 +113,7 @@ export function NewBookingDialog() {
           </Field>
           <label className="col-span-2 flex items-center gap-2 text-sm">
             <Checkbox defaultChecked onCheckedChange={(c) => setValue('notify', c === true)} />
-            Email a confirmation to the customer
+            Email a confirmation to the patient
           </label>
           <DialogFooter className="col-span-2 pt-2">
             <Button variant="outline" onClick={() => setOpen(false)}>
@@ -121,7 +121,7 @@ export function NewBookingDialog() {
             </Button>
             <Button type="submit" disabled={create.isPending}>
               {create.isPending && <LoaderCircle className="animate-spin" />}
-              Create booking
+              Create appointment
             </Button>
           </DialogFooter>
         </form>

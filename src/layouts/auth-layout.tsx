@@ -7,9 +7,9 @@ import { AnimatedOutlet } from '@/components/motion/animated-outlet';
 import { ease, stagger } from '@/design-system/motion';
 
 const TODAY = [
-  ['Hair colour & cut', '09:00 – 10:30 · Emma W.', 'Paid', 'bg-white'],
-  ['Strategy call', '11:00 – 11:45 · Zoom', 'Pending', 'bg-zinc-500'],
-  ['Yoga · group (8/12)', '17:30 – 18:30 · Studio A', 'Group', 'bg-zinc-600'],
+  ['General consultation', '09:00 – 10:30 · Sneha K.', 'Paid', 'bg-white'],
+  ['Video consultation', '11:00 – 11:45 · Zoom', 'Pending', 'bg-zinc-500'],
+  ['Diabetes group (8/12)', '17:30 – 18:30 · Room 2', 'Group', 'bg-zinc-600'],
 ];
 
 function BrandPanel() {
@@ -51,10 +51,7 @@ function BrandPanel() {
           ))}
         </motion.div>
       </motion.div>
-      <blockquote className="relative space-y-2">
-        <p className="text-lg">“Slotra replaced three tools and a paper diary. Our team saves hours every week, and customers love booking online.”</p>
-        <footer className="text-sm text-zinc-400">Sofia Lindqvist, Flow Yoga Collective</footer>
-      </blockquote>
+      <p className="relative text-lg">Appointments, home sample collection, lab reports and medicine sales for every branch.</p>
     </aside>
   );
 }

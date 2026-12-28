@@ -11,14 +11,14 @@ import { ease, fadeUp, stagger } from '@/design-system/motion';
 const BARS = [40, 62, 48, 75, 58, 88, 70, 95, 82, 100, 78, 92];
 const STATS = [
   ['Bookings', 1284, '', '', '+12.4%'],
-  ['Revenue', 48920, '$', '', '+8.1%'],
+  ['Revenue', 489200, '₹', '', '+8.1%'],
   ['New customers', 238, '+', '', '+21%'],
   ['No-show rate', 3.2, '', '%', '-1.4%'],
 ] as const;
 const TODAY = [
-  ['Emma Wilson', 'Deep tissue · 09:00', 'confirmed', 'Paid'],
-  ['Jordan Lee', 'Consultation · 11:00', 'pending', 'Pending'],
-  ['Arjun Patel', 'Yoga (8/12) · 17:30', 'completed', 'Group'],
+  ['Sneha Kulkarni', 'Cardiology · 09:00', 'confirmed', 'Paid'],
+  ['Rohan Mehta', 'Consultation · 11:00', 'pending', 'Pending'],
+  ['Arjun Patel', 'Diabetes group · 17:30', 'completed', 'Group'],
 ] as const;
 const NAV = [
   [LayoutDashboard, 'Dashboard'],
@@ -104,15 +104,14 @@ export function Hero() {
       <div className="bg-dots pointer-events-none absolute inset-0" />
       <motion.div className="container relative flex flex-col items-center pb-16 pt-20 text-center md:pt-28" variants={stagger(0.09)} initial="hidden" animate="show">
         <motion.a variants={fadeUp} href="#features" className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-sm shadow-sm transition-colors hover:bg-accent">
-          <span className="rounded-full bg-primary px-2 text-[11px] font-semibold text-primary-foreground">New</span>
-          Workflow automation & round-robin teams
+          For clinics, labs and pharmacies
           <ArrowRight className="size-3.5" />
         </motion.a>
         <motion.h1 variants={fadeUp} className="mt-6 max-w-4xl text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-          Scheduling that runs itself.
+          Run your clinic, lab and pharmacy in one place.
         </motion.h1>
         <motion.p variants={fadeUp} className="mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-          Publish your services, share a booking page and let customers pick a time that works. Slotra handles staff availability, payments, reminders and double-booking protection.
+          Take doctor appointments at every branch, collect blood samples at home, send reports and sell medicines.
         </motion.p>
         <motion.div variants={fadeUp} className="mt-8 flex flex-wrap justify-center gap-3">
           <Button size="lg" asChild className="group">

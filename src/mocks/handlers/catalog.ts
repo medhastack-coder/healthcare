@@ -72,9 +72,9 @@ route('PUT', '/forms/intake', (req) => {
 route('GET', '/forms/routing-rules', (req) => {
   requireRole(req, ...MANAGERS);
   return [
-    { id: 'r1', conditions: [['Focus areas', 'contains', 'Back'], ['First visit', 'is', 'Yes']], join: 'AND', target: 'Physiotherapy Assessment' },
-    { id: 'r2', conditions: [['Budget', 'is under', '$50']], join: '', target: 'Virtual Wellness Consult' },
-    { id: 'r3', conditions: [['Company size', 'is', '20+'], ['Request', 'is', 'Corporate']], join: 'OR', target: 'aurawellness.com/corporate' },
+    { id: 'r1', conditions: [['Existing conditions', 'contains', 'Diabetes'], ['First visit', 'is', 'Yes']], join: 'AND', target: 'Diabetes Care Group' },
+    { id: 'r2', conditions: [['Visit type', 'is', 'Online']], join: '', target: 'Video Consultation' },
+    { id: 'r3', conditions: [['Company size', 'is', '20+'], ['Request', 'is', 'Corporate']], join: 'OR', target: 'samayaclinic.example/corporate' },
   ];
 });
 
@@ -97,7 +97,7 @@ route('GET', '/pages/links', (req) => {
 
 route('POST', '/pages/links', (req) => {
   requireRole(req, ...MANAGERS);
-  const link = { id: 'l' + Date.now(), name: 'One-time link', url: 'book.aurawellness.com/x/' + Math.random().toString(36).slice(2, 10), kind: 'Single use' };
+  const link = { id: 'l' + Date.now(), name: 'One-time link', url: 'book.samayaclinic.example/x/' + Math.random().toString(36).slice(2, 10), kind: 'Single use' };
   bookingLinks.push(link);
   return link;
 });

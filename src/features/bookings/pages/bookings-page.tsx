@@ -15,6 +15,7 @@ import { StatusBadge } from '@/components/status-badge';
 import { EmptyState } from '@/components/empty-state';
 import { UserAvatar } from '@/components/user-avatar';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
+import { useBranchId } from '@/stores/branch-store';
 import { useUiStore } from '@/stores/ui-store';
 import { useCan } from '@/modules/use-modules';
 import { P } from '@/modules/permissions';
@@ -33,7 +34,8 @@ export default function BookingsPage() {
   const [q, setQ] = useState(params.get('q') ?? '');
   const debouncedQ = useDebouncedValue(q, 250);
   const [exporting, setExporting] = useState(false);
-  const query = useBookings({ tab, q: debouncedQ || undefined, page, perPage: PER_PAGE });
+  const branchId = useBranchId();
+  const query = useBookings({ tab, branchId, q: debouncedQ || undefined, page, perPage: PER_PAGE });
   const setStatus = useSetBookingStatus();
   const openBooking = useUiStore((s) => s.openBooking);
   const setNewBookingOpen = useUiStore((s) => s.setNewBookingOpen);
@@ -51,7 +53,7 @@ export default function BookingsPage() {
   const exportCsv = async () => {
     setExporting(true);
     try {
-      const all = await bookingsApi.list({ tab, q: debouncedQ || undefined });
+      const all = await bookingsApi.list({ tab, branchId, q: debouncedQ || undefined });
       const n = downloadCsv(`bookings-${tab}.csv`, [
         ['ID', 'Customer', 'Email', 'Service', 'Provider', 'Start', 'Status', 'Payment', 'Amount'],
         ...all.data.map((b) => [b.id, b.customer.name, b.customer.email, b.service.name, b.provider.name, b.start, b.status, b.paid, b.amount]),
@@ -70,7 +72,7 @@ export default function BookingsPage() {
   return (
     <>
       <PageHeader
-        title="Bookings"
+        title="Appointment list"
         description="Approve, reschedule and follow up on every appointment."
         actions={
           <>
@@ -80,7 +82,7 @@ export default function BookingsPage() {
             </Button>
             <Button onClick={() => setNewBookingOpen(true)}>
               <Plus />
-              New booking
+              New appointment
             </Button>
           </>
         }
@@ -96,7 +98,7 @@ export default function BookingsPage() {
         </div>
         <SearchInput
           className="w-full sm:w-64"
-          placeholder="Search customer, service, ID…"
+          placeholder="Search patient, service, ID…"
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -112,9 +114,9 @@ export default function BookingsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Customer</TableHead>
+                <TableHead>Patient</TableHead>
                 <TableHead>Service</TableHead>
-                <TableHead className="hidden md:table-cell">Provider</TableHead>
+                <TableHead className="hidden md:table-cell">Doctor</TableHead>
                 <TableHead>When</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="hidden lg:table-cell">Payment</TableHead>
@@ -133,7 +135,7 @@ export default function BookingsPage() {
               ) : query.data.data.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7}>
-                    <EmptyState icon={SearchX}>No bookings match.</EmptyState>
+                    <EmptyState icon={SearchX}>No appointments match.</EmptyState>
                   </TableCell>
                 </TableRow>
               ) : (
@@ -145,7 +147,7 @@ export default function BookingsPage() {
                           <UserAvatar name={b.customer.name} />
                           <div className="min-w-0">
                             <p className="truncate font-medium">{b.customer.name}</p>
-                            <p className="truncate text-xs text-muted-foreground">{b.id}</p>
+                            <p className="truncate text-xs text-muted-foreground">{b.id}, {b.source}</p>
                           </div>
                         </div>
                       </TableCell>
@@ -155,7 +157,10 @@ export default function BookingsPage() {
                           <span className="truncate">{b.service.name}</span>
                         </span>
                       </TableCell>
-                      <TableCell className="hidden md:table-cell">{b.provider.name}</TableCell>
+                      <TableCell className="hidden md:table-cell">
+                        <p>{b.provider.name}</p>
+                        <p className="text-xs text-muted-foreground">{b.branch.name}</p>
+                      </TableCell>
                       <TableCell className="whitespace-nowrap">
                         <p>{formatDate(b.start, { weekday: 'short', month: 'short', day: 'numeric' })}</p>
                         <p className="text-xs text-muted-foreground">{formatTime(b.start)}</p>

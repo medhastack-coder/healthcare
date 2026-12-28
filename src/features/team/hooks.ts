@@ -6,6 +6,12 @@ export function useTeam(enabled = true) {
   return useQuery({ queryKey: ['team'], queryFn: teamApi.list, staleTime: 5 * 60_000, enabled });
 }
 
+/** Doctors who take appointments, optionally at one branch */
+export function useDoctors(branchId?: string, enabled = true) {
+  const query = useTeam(enabled);
+  return { ...query, data: (query.data ?? []).filter((t) => t.kind === 'doctor' && (!branchId || t.branch.id === branchId)) };
+}
+
 export function useSetAccepting() {
   const qc = useQueryClient();
   return useMutation({

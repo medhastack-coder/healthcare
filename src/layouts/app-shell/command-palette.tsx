@@ -53,7 +53,7 @@ export function CommandPalette({ modules }: { modules: ModuleDefinition[] }) {
               </CommandGroup>
             )}
             {term.length > 1 && !!customers.data?.length && (
-              <CommandGroup heading="Customers">
+              <CommandGroup heading="Patients">
                 {customers.data.slice(0, 4).map((c) => (
                   <CommandItem key={c.id} value={`customer-${c.id}`} onSelect={() => run(() => openCustomer(c.id))}>
                     <User />
@@ -63,7 +63,7 @@ export function CommandPalette({ modules }: { modules: ModuleDefinition[] }) {
               </CommandGroup>
             )}
             {term.length > 1 && !!bookings.data?.data.length && (
-              <CommandGroup heading="Bookings">
+              <CommandGroup heading="Appointments">
                 {bookings.data.data.map((b) => (
                   <CommandItem key={b.id} value={`booking-${b.id}`} onSelect={() => run(() => openBooking(b.id))}>
                     <CalendarCheck />

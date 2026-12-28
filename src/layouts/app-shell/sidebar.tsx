@@ -9,7 +9,7 @@ import type { ModuleDefinition } from '@/modules/types';
 import { useUiStore } from '@/stores/ui-store';
 
 export const sidebarItemClass =
-  'relative flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0';
+  'relative flex h-9 w-full items-center gap-3 rounded-lg px-2 text-[13px] font-medium text-sidebar-foreground outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0';
 
 interface SidebarProps {
   modules: ModuleDefinition[];
@@ -21,19 +21,19 @@ interface SidebarProps {
 function Nav({ modules, badges }: Pick<SidebarProps, 'modules' | 'badges'>) {
   const close = useUiStore((s) => s.setSidebarOpen);
   return (
-    <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-2">
+    <nav className="flex-1 space-y-2.5 overflow-y-auto px-2 py-2">
       {groupModules(modules).map(([group, items]) => (
         <div key={group}>
-          <p className="flex h-8 items-center px-2 text-xs font-medium text-sidebar-foreground/70">{group}</p>
+          {group && <p className="flex h-8 items-center px-2 text-[11px] font-medium uppercase text-sidebar-foreground/75">{group}</p>}
           <div className="space-y-0.5">
             {items.map((m) => {
               const count = m.badge ? badges?.[m.badge] : undefined;
               return (
-                <NavLink key={m.id} to={modulePath(m)} onClick={() => close(false)} className={({ isActive }) => cn(sidebarItemClass, isActive && 'font-medium text-foreground')}>
+                <NavLink key={m.id} to={modulePath(m)} onClick={() => close(false)} className={({ isActive }) => cn(sidebarItemClass, isActive && 'font-semibold text-primary hover:text-primary')}>
                   {({ isActive }) => (
                     <>
                       {/* The highlight glides between items as you navigate */}
-                      {isActive && <motion.span layoutId="sidebar-active" transition={spring.snappy} className="absolute inset-0 rounded-md bg-sidebar-accent" />}
+                      {isActive && <motion.span layoutId="sidebar-active" transition={spring.snappy} className="absolute inset-0 rounded-lg bg-sidebar-accent shadow-[0_1px_2px_0_rgb(0_0_0/0.05)]" />}
                       <m.icon className="relative" />
                       <span className="relative">{m.label}</span>
                       {!!count && (
@@ -56,6 +56,7 @@ function Nav({ modules, badges }: Pick<SidebarProps, 'modules' | 'badges'>) {
 export function Sidebar({ modules, header, footer, badges }: SidebarProps) {
   const open = useUiStore((s) => s.sidebarOpen);
   const setOpen = useUiStore((s) => s.setSidebarOpen);
+  const collapsed = useUiStore((s) => s.sidebarCollapsed);
 
   // Each copy gets its own LayoutGroup so the two active highlights never animate into each other
   const body = (id: string) => (
@@ -69,7 +70,7 @@ export function Sidebar({ modules, header, footer, badges }: SidebarProps) {
   return (
     <>
       {/* Desktop: always visible */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r bg-sidebar text-sidebar-foreground lg:flex">{body('desktop')}</aside>
+      <aside className={cn('fixed inset-y-0 left-0 z-30 hidden w-60 flex-col bg-sidebar text-sidebar-foreground', !collapsed && 'lg:flex')}>{body('desktop')}</aside>
 
       {/* Mobile: slides in over an overlay */}
       <AnimatePresence>

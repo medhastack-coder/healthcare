@@ -138,7 +138,7 @@ export function Industries() {
 function Price({ value }: { value: number }) {
   return (
     <span className="relative inline-flex overflow-hidden text-4xl font-bold tracking-tight">
-      $
+      ₹
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span key={value} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={spring.snappy}>
           {value}

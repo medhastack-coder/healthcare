@@ -24,6 +24,8 @@ export interface BookingListParams {
   to?: string;
   providerIds?: string;
   customerId?: string;
+  branchId?: string;
+  status?: string;
 }
 
 export interface BookingList {

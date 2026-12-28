@@ -19,6 +19,24 @@ export const STATUS_STYLES = {
   refunded: { label: 'Refunded', dot: 'bg-muted-foreground' },
   connected: { label: 'Connected', dot: 'bg-success' },
   verified: { label: 'Verified', dot: 'bg-success' },
+  // Lab orders
+  booked: { label: 'Booked', dot: 'bg-warning' },
+  assigned: { label: 'Assigned', dot: 'bg-chart-3' },
+  on_the_way: { label: 'On the way', dot: 'bg-chart-3' },
+  collected: { label: 'Collected', dot: 'bg-info' },
+  at_lab: { label: 'At lab', dot: 'bg-info' },
+  processing: { label: 'Testing', dot: 'bg-info' },
+  report_ready: { label: 'Report ready', dot: 'bg-success' },
+  delivered: { label: 'Sent', dot: 'bg-success' },
+  // Pharmacy orders
+  placed: { label: 'New', dot: 'bg-warning' },
+  rx_review: { label: 'Checking prescription', dot: 'bg-warning' },
+  packed: { label: 'Packed', dot: 'bg-info' },
+  out_for_delivery: { label: 'Out for delivery', dot: 'bg-info' },
+  fulfilled: { label: 'Delivered', dot: 'bg-success' },
+  // Appointment API log
+  imported: { label: 'Imported', dot: 'bg-success' },
+  duplicate: { label: 'Duplicate', dot: 'bg-muted-foreground' },
   operational: { label: 'Operational', dot: 'bg-success' },
 } as const;
 

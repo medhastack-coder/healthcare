@@ -1,22 +1,22 @@
 import { toDateKey } from '@/lib/format';
-import { services, team } from '../db';
+import { addBooking, services, team } from '../db';
 import { HttpError, route } from '../router';
 
 const BUSINESS = {
-  name: 'Aura Wellness Studio',
-  slug: 'aura-wellness',
-  address: '221 Harbor St, San Francisco',
+  name: 'Samaya Clinic & Labs',
+  slug: 'samaya-clinic',
+  address: 'Road No. 12, Banjara Hills, Hyderabad',
   rating: 4.9,
   reviewCount: 1284,
-  openUntil: '8 PM',
-  about: 'A calm studio for restorative massage, physiotherapy, yoga and skincare, run by certified practitioners since 2016.',
-  hours: 'Mon–Fri 9:00–20:00 · Sat 10:00–16:00',
-  phone: '+1 (415) 555-0199',
-  website: 'aurawellness.com',
+  openUntil: '9 PM',
+  about: 'Doctors, a pathology lab and a pharmacy under one roof, with blood samples collected at your door.',
+  hours: 'Mon–Sat 7:00–21:00',
+  phone: '+91 00000 00100',
+  website: 'samayaclinic.example',
   reviews: [
-    { text: 'The best deep tissue massage I have had, and booking took 30 seconds.', author: 'Rachel G.' },
-    { text: 'Liam sorted out my shoulder in three sessions. The reminders were really handy.', author: 'Tom B.' },
-    { text: 'Lovely morning yoga, and the class pack saved me money.', author: 'Ines M.' },
+    { text: 'The phlebotomist came at 7 am and the report was on my phone by evening.', author: 'Sample review 1' },
+    { text: 'Saw the cardiologist the same day. The reminders were really handy.', author: 'Sample review 2' },
+    { text: 'Medicines arrived two hours after the consultation.', author: 'Sample review 3' },
   ],
 };
 
@@ -59,7 +59,7 @@ route('GET', '/public/:slug', ({ params }) => {
     services: services.filter((s) => s.active),
     providers: [
       { id: 'any', name: 'Any available', role: 'First free provider (round-robin)', services: services.map((s) => s.id) },
-      ...team.filter((t) => t.accepting).map(({ id, name, role, services: s, rating, daysOff }) => ({ id, name, role, services: s, rating, daysOff })),
+      ...team.filter((t) => t.accepting && t.services.length > 0).map(({ id, name, role, services: s, rating, daysOff }) => ({ id, name, role, services: s, rating, daysOff })),
     ],
   };
 });
@@ -100,10 +100,13 @@ route('POST', '/public/:slug/bookings', ({ body }) => {
     if (!hold || hold.expiresAt < Date.now()) throw new HttpError(409, 'Your hold expired and the slot was released. Please pick a time again.');
     holds.delete(body.holdId);
   }
-  const provider = body.providerId === 'any' ? team[0] : team.find((t) => t.id === body.providerId);
+  const provider = body.providerId === 'any' ? team.find((t) => t.accepting && t.services.includes(body.serviceId)) : team.find((t) => t.id === body.providerId);
+  const service = services.find((s) => s.id === body.serviceId);
+  if (!provider || !service) throw new HttpError(422, 'Choose a service and a doctor.');
+  addBooking({ customerName: body.name, email: body.email, phone: body.phone, service, provider, start: new Date(body.start), minutes: body.duration, status: 'confirmed', note: body.notes, source: 'Booking page', paid: body.pay === 'full' });
   return {
-    reference: 'AUR-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
-    providerName: provider?.name ?? 'Maya Chen',
+    reference: 'SAM-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+    providerName: provider.name,
     autoAssigned: body.providerId === 'any',
   };
 });

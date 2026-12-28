@@ -26,11 +26,11 @@ export function StatusDonut({ counts }: { counts: Partial<Record<StatusKey, numb
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
           <div>
             <AnimatedNumber value={total} className="text-2xl font-bold" />
-            <p className="text-xs text-muted-foreground">bookings</p>
+            <p className="text-xs text-muted-foreground">appointments</p>
           </div>
         </div>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
         {data.map((d) => (
           <div key={d.key} className="flex items-center justify-between">
             <LegendDot color={STATUS_CHART_COLORS[d.key]}>{d.name}</LegendDot>

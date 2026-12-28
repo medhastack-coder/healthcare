@@ -21,6 +21,6 @@ export interface RevenuePoint {
 }
 
 export const dashboardApi = {
-  summary: () => get<DashboardSummary>('/dashboard/summary'),
+  summary: (branchId?: string) => get<DashboardSummary>('/dashboard/summary', { branchId }),
   revenue: (range: RevenueRange) => get<RevenuePoint[]>('/analytics/revenue', { range }),
 };

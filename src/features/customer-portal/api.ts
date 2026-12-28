@@ -1,4 +1,5 @@
 import { get, post, put } from '@/services/api/client';
+import type { Branch, LabOrder, LabTest, Medicine, NewLabOrder, PharmacyOrder } from '@/types/care';
 import type { IconKey } from '@/types/domain';
 
 export type AppointmentStatus = 'confirmed' | 'pending' | 'completed' | 'cancelled';
@@ -45,7 +46,25 @@ export interface PortalFiles {
   note: { from: string; text: string };
 }
 
+/** Patients see whether something can be ordered, not each branch's stock */
+export type CatalogMedicine = Omit<Medicine, 'stock' | 'reorderLevel'> & { available: number };
+
+export interface PortalCatalog {
+  tests: LabTest[];
+  medicines: CatalogMedicine[];
+  branches: Pick<Branch, 'id' | 'name' | 'address' | 'facilities'>[];
+}
+
+export interface PortalOrders {
+  lab: LabOrder[];
+  pharmacy: PharmacyOrder[];
+}
+
 export const portalApi = {
+  catalog: () => get<PortalCatalog>('/portal/catalog'),
+  orders: () => get<PortalOrders>('/portal/orders'),
+  bookTests: (body: Omit<NewLabOrder, 'patientName' | 'phone'>) => post<LabOrder>('/portal/lab-orders', body),
+  orderMedicines: (body: { items: { medicineId: string; qty: number }[]; address: string; prescription?: string }) => post<PharmacyOrder>('/portal/medicine-orders', body),
   requestMagicLink: (email: string) => post<{ ok: true }>('/portal/magic-link', { email }),
   /** Exchanges the one-time code from the emailed link for a session token */
   createSession: (code: string) => post<{ token: string }>('/portal/session', { code }),

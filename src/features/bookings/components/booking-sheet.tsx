@@ -41,7 +41,7 @@ function actionsFor(b: Booking, staffOnly: boolean): Action[] {
       { id: 'reschedule', label: 'Reschedule', icon: CalendarClock, variant: 'outline' },
       { id: 'complete', label: 'Mark completed', icon: CheckCheck, variant: 'outline', status: 'completed' },
       { id: 'noshow', label: 'Mark no-show', icon: UserX, variant: 'outline', status: 'noshow' },
-      { id: 'cancel', label: 'Cancel booking', icon: CalendarX, variant: 'destructive', status: 'cancelled' },
+      { id: 'cancel', label: 'Cancel appointment', icon: CalendarX, variant: 'destructive', status: 'cancelled' },
     ];
   return [
     { id: 'rebook', label: 'Book again', icon: Repeat, variant: 'outline' },
@@ -83,11 +83,11 @@ function Details({ b, staffOnly }: { b: Booking; staffOnly: boolean }) {
         </p>
         <p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
           <MapPin className="size-4" />
-          {b.service.location}
+          {b.service.location}, {b.branch.name}
         </p>
       </motion.div>
 
-      <Section title="Customer">
+      <Section title="Patient">
         <div className="flex items-center gap-3 rounded-lg border p-3">
           <UserAvatar name={b.customer.name} className="size-10 text-sm" />
           <div className="min-w-0 flex-1">
@@ -102,7 +102,7 @@ function Details({ b, staffOnly }: { b: Booking; staffOnly: boolean }) {
         </div>
       </Section>
 
-      <Section title="Provider">
+      <Section title="Doctor">
         {staffOnly ? (
           <p className="text-sm">{b.provider.name}</p>
         ) : (
@@ -116,7 +116,7 @@ function Details({ b, staffOnly }: { b: Booking; staffOnly: boolean }) {
         )}
       </Section>
 
-      <Section title="Booking answers">
+      <Section title="Intake answers">
         <dl className="divide-y text-sm">
           {Object.entries(b.answers).map(([k, v]) => (
             <div key={k} className="flex justify-between gap-4 py-2">
@@ -171,7 +171,7 @@ export function BookingSheet() {
 
   const run = async (a: Action) => {
     if (!b) return;
-    if (a.id === 'cancel' && !(await confirm({ title: `Cancel ${b.customer.name}'s booking?`, description: 'The customer is notified and the slot becomes available again.', confirmLabel: 'Cancel booking', destructive: true }))) return;
+    if (a.id === 'cancel' && !(await confirm({ title: `Cancel ${b.customer.name}'s appointment?`, description: 'The patient is notified and the slot becomes available again.', confirmLabel: 'Cancel appointment', destructive: true }))) return;
     if (a.status) return setStatus.mutate({ id: b.id, status: a.status });
     if (a.id === 'reschedule') toast.info('Reschedule link sent to the customer');
     if (a.id === 'rebook') setNewBookingOpen(true);
@@ -185,7 +185,7 @@ export function BookingSheet() {
       <Sheet open={!!id} onOpenChange={(o) => !o && openBooking(null)}>
         <SheetContent>
           <div className="p-6 pb-4">
-            <SheetTitle>Booking details</SheetTitle>
+            <SheetTitle>Appointment details</SheetTitle>
             <SheetDescription className="font-mono">{id}</SheetDescription>
           </div>
           <div className="flex-1 overflow-y-auto px-6 pb-6">

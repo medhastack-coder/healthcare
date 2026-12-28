@@ -1,5 +1,6 @@
 import type { AxiosAdapter, AxiosResponse } from 'axios';
 import { AxiosError } from 'axios';
+import { loadDemoData, saveDemoData } from './persist';
 
 export interface MockRequest {
   params: Record<string, string>;
@@ -51,7 +52,7 @@ export const mockAdapter: AxiosAdapter = async (config) => {
   const auth = String(config.headers?.Authorization ?? '');
   const req: MockRequest = {
     params: found?.params ?? {},
-    query: Object.fromEntries(Object.entries(config.params ?? {}).map(([k, v]) => [k, String(v)])),
+    query: Object.fromEntries(Object.entries(config.params ?? {}).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => [k, String(v)])),
     body: typeof config.data === 'string' && config.data ? JSON.parse(config.data) : (config.data ?? {}),
     token: auth.startsWith('Bearer ') ? auth.slice(7) : null,
   };
@@ -66,7 +67,10 @@ export const mockAdapter: AxiosAdapter = async (config) => {
 
   try {
     if (!found) throw new HttpError(404, `No mock route for ${method} ${url}`);
-    return respond(200, found.handler(req));
+    loadDemoData();
+    const data = found.handler(req);
+    if (method !== 'GET') saveDemoData();
+    return respond(200, data);
   } catch (e) {
     const err = e instanceof HttpError ? e : new HttpError(500, (e as Error).message);
     const res = respond(err.status, { message: err.message, fields: err.fields });
